@@ -1,22 +1,23 @@
-# Modelling in CATIA V5: a butterfly valve, three surface models and a rule-driven actuator
+# Modelling in CATIA V5: a butterfly valve assembly and a rule-driven actuator
 
 *M1 International Master in Transportation and Energy, INSA Hauts-de-France · Design Process · autumn 2025*
 
-In the Design Process course I learned CATIA V5 by working through a series of tutorial exercises. Together they cover four ways of building a model: solids from sketches (Part Design), free-form surfaces (Generative Shape Design), assemblies of parts held together by constraints (Assembly Design), and models driven by parameters and rules (Knowledgeware, CATIA's tools for knowledge-based engineering). This page collects the eleven files I produced, shows what each one is, and looks inside the two that go furthest: the valve assembly and the rule-driven actuator.
+In the Design Process course, Prof. Dominique Deneux taught CATIA V5 through step-by-step tutorials and a lab on knowledge-based engineering. Together they cover four ways of building a model: solids from sketches (Part Design), free-form surfaces (Generative Shape Design), assemblies of parts held together by constraints (Assembly Design), and models driven by parameters and rules (Knowledgeware, CATIA's tools for knowledge-based engineering). This page collects the eight files I saved during the course, from September to December 2025, shows what each one is, and looks inside the two that go furthest: the valve assembly and the rule-driven actuator.
 
 | | |
 |---|---|
 | **Course** | Design Process (M1, INSA Hauts-de-France) |
-| **Work** | Individual tutorial exercises, autumn 2025 |
-| **Software** | CATIA V5; the files were saved in releases V5R21 and V5R22 |
+| **Teacher** | Prof. Dominique Deneux |
+| **Work** | Individual tutorial exercises and a KBE lab, September to December 2025 |
+| **Software** | CATIA V5R22 (SP6) |
 | **Workbenches** | Part Design, Generative Shape Design, Assembly Design, Knowledgeware |
-| **Files** | 10 parts and 1 assembly, in [`models/`](models/) |
+| **Files** | 7 parts and 1 assembly, in [`models/`](models/) |
 
 ## In short
 
-- **Eleven CATIA files:** a five-part butterfly valve (body, shaft, disc, cover and arm) and its assembly; three surface models (an exhaust pipe, a cosmetics flask and a telephone handset); and a knowledge-based model of a linear actuator.
+- **Eight CATIA files:** the five parts of a butterfly valve (body, shaft, disc, cover and arm) and their assembly; a telephone handset built from surfaces, left unfinished; and a knowledge-based model of a linear actuator.
 - **The valve assembly** holds its five parts in place with 12 constraints: one part fixed, six coincidences, four surface contacts and one angle.
-- **The actuator** carries its design logic inside the model: a rule picks two sizes from the push load in three bands, a second rule colours the part by type, and a formula keeps one length 10 mm longer than another.
+- **The actuator** carries its design logic inside the model: one rule picks the actuator size (ATL 50, 63 or 80) from the stroke and the push load, or reports that none fits; a second rule colours the front attachment by type; and a formula makes the tube 10 mm longer than the stroke.
 
 ## The models
 
@@ -24,106 +25,103 @@ In the Design Process course I learned CATIA V5 by working through a series of t
 |:---:|:---:|:---:|:---:|
 | ![Valve assembly](images/valve_assembly.jpg) | ![Valve body](images/valve_body.jpg) | ![Axis](images/axis.jpg) | ![Obturator](images/obturator.jpg) |
 | Valve assembly | Valve body | Axis (shaft) | Obturator (disc) |
-| ![Cover](images/cover.jpg) | ![Arm](images/arm.jpg) | ![Exhaust pipe](images/exhaust_pipe.jpg) | ![Flask of cosmetics](images/flask_of_cosmetics.jpg) |
-| Cover | Arm | Exhaust pipe | Flask of cosmetics |
-| ![Handyphone](images/handyphone.jpg) | ![KBE linear actuator](images/kbe_linear_actuator.jpg) | ![Valve body, second version](images/valve_body_assembly.jpg) | |
-| Handyphone | KBE linear actuator | Valve body, second version | |
+| ![Cover](images/cover.jpg) | ![Arm](images/arm.jpg) | ![Handyphone](images/handyphone.jpg) | ![Linear actuator](images/kbe_linear_actuator.jpg) |
+| Cover | Arm | Handyphone (unfinished) | Linear actuator (KBE) |
 
-*The previews CATIA saves inside each file, shown at twice their stored size of 130 × 110 pixels.*
+*The previews CATIA saves inside each file, shown at twice their stored size of 130 × 110 pixels. Each shows the model as it was on screen when the file was last saved.*
 
-| Model | What it is | Workbench | Main features stored in the file |
-|---|---|---|---|
-| Valve body | The housing: a short tube with a boss for the shaft | Part Design | Pad, Shaft, Hole, Edge fillet, Circular pattern |
-| Axis | The shaft that turns the disc | Part Design | Shaft, Pocket, Chamfer |
-| Obturator | The disc that closes the bore | Part Design | Pad, Pocket |
-| Cover | A round cover with a ring of holes | Part Design | Pad, Pocket, Circular pattern |
-| Arm | The lever that turns the shaft | Part Design | Pad, Pocket, Mirror |
-| Valve assembly | The five parts put together | Assembly Design | Fix, Coincidence, Surface contact, Angle |
-| Exhaust pipe | A curved pipe between two flanges | Generative Shape Design and Part Design | Sweep, Multi-sections surface, Split, Thick surface, Pad, Hole, Rectangular pattern, Edge fillet |
-| Flask of cosmetics | A bottle with a tapered, curved body | Generative Shape Design | Multi-sections surface, Revolve, Extrude, Edge fillet |
-| Handyphone | The shell of a telephone handset | Generative Shape Design and Part Design | Sweep, Extrude, Split, Close surface |
-| KBE linear actuator | An actuator sized by rules | Part Design and Knowledgeware | Pad, parameters, a formula, two rules |
+| Model | File | What it is | Workbench | Main features stored in the file |
+|---|---|---|---|---|
+| Valve body | `010 Valve Body.CATPart` | The housing: a short tube with a boss for the shaft | Part Design | Pad, Shaft, Hole, Edge fillet, Circular pattern; steel material |
+| Arm | `020 Arm.CATPart` | The lever that turns the shaft | Part Design | Pad, Pocket, Mirror |
+| Axis | `030 Axis.CATPart` | The shaft that turns the disc | Part Design | Shaft, Pocket, Chamfer |
+| Cover | `040 Cover.CATPart` | A round cover with a ring of holes | Part Design | Pad, Pocket, Circular pattern; aluminium material |
+| Obturator | `050 Obturator.CATPart` | The elliptic disc that closes the bore | Part Design | Pad, Pocket; aluminium material |
+| Valve assembly | `060 Valve Assembly.CATProduct` | The five parts put together | Assembly Design | Fix, Coincidence, Surface contact, Angle |
+| Handyphone | `handyphone.CATPart` | The skin of a telephone handset, unfinished | Generative Shape Design | Sweep, Extrude, Intersect, Split |
+| Linear actuator | `actuator.CATPart` | An actuator sized by rules | Part Design and Knowledgeware | Pad, parameters, a formula, two rules |
 
 The feature lists come from the type names stored in each file, so they show which tools a model uses, not how many times.
 
 ## The valve and its assembly
 
-The valve is a butterfly valve: a disc (the obturator) sits across the bore of the body and turns on a shaft, so a quarter turn takes it from closed to open. The arm on top of the shaft is the lever that turns it, and the cover sits on top of the body, around the shaft. Each part is a solid built from sketches. The body, for example, uses a Shaft (a profile revolved about an axis), Pads, Holes, and a circular pattern that repeats holes around a circle.
+The valve is a butterfly valve [2]: a disc (the obturator) sits across the bore of the body and turns on a shaft, so a quarter turn takes it from closed to open. The arm on top of the shaft is the lever that turns it, and the cover sits on top of the body, around the shaft. Each part is a solid built from sketches. The body, for example, uses a Shaft (a profile revolved about an axis), Pads, Holes, and a circular pattern that repeats holes around a circle.
 
-In the assembly, the parts are positioned by constraints rather than by moving them by hand. The file holds twelve:
+In the assembly, the parts are positioned by constraints rather than by moving them by hand. The file holds twelve, and their numbers follow the order of the assembly tutorial exactly, which shows what each one does:
 
-| Constraint | How many | What it does |
+| Part | Constraints in the file | What they do |
 |---|---|---|
-| Fix | 1 | Holds one part in space, so that every other part is placed relative to it |
-| Coincidence | 6 | Makes two axes, planes or points coincide, for example the shaft's axis with the axis of its bore |
-| Surface contact | 4 | Puts one face against another, for example a shoulder against the body |
-| Angle | 1 | Sets an angle between two elements |
+| Valve body | Fix.1 | Holds the body in space, so that every other part is placed relative to it |
+| Axis (shaft) | Coincidence.2, Surface contact.3 | Puts the shaft's axis on the axis of its bore; the contact sets its height |
+| Cover | Surface contact.4, Coincidence.5 and .6 | Seats the cover on the top face of the body and lines up two pairs of holes |
+| Arm | Coincidence.7, Surface contact.8, Angle.9 | Puts the arm on the shaft's axis and against the cover, at an angle between the keyholes of the shaft and the arm (180° in the tutorial) |
+| Obturator (disc) | Surface contact.10, Coincidence.11 and .12 | Seats the disc in the shaft's pocket and lines up two pairs of fixing holes |
 
-Once the shaft is lined up with its bore and seated against its shoulder, the only movement left to the shaft, the disc and the arm is a rotation about the shaft. The angle constraint most likely fixes that rotation, and with it how far the valve is open; the file does not store its value in readable form.
+That makes one fix, six coincidences, four surface contacts and one angle. Nothing ties the shaft's rotation to the body, so the shaft, the disc and the arm can still turn together about the shaft's axis: the one movement a valve needs.
 
-There are two saved versions of the body: `Valve body.CATPart` (saved in V5R21) and `Valve Body assembly.CATPart` (saved later in V5R22). In the assembly tree, the shaft appears as `Tutorial axix` and the arm, by elimination, under the default name `Part3`.
+## A surface model: the handset, unfinished
 
-## Three surface models
+For shapes that are not prisms or revolutions, CATIA works in two steps: first build the skin as surfaces, then turn the skin into a solid. The handset tutorial sweeps one arc along another, extrudes a second profile, splits the swept surface where the two meet and sweeps a new profile along that intersection curve. It then joins and trims the surfaces, mirrors them twice and closes the skin into a solid.
 
-For shapes that are not prisms or revolutions, CATIA works in two steps: first build the skin as surfaces, then turn the skin into a solid.
-
-- **Exhaust pipe.** The pipe follows a curved path between two flanges. Its skin comes from a sweep (a profile moved along a curve) and a multi-sections surface (a skin stretched through several cross-sections), and Thick Surface turns the skin into a wall. The flanges are Pads with bolt holes (Hole, Rectangular pattern).
-- **Flask of cosmetics.** The curved, tapered body is built from multi-sections, revolved and extruded surfaces, with filleted edges.
-- **Handyphone.** The handset's skin comes from swept and extruded surfaces trimmed against each other with Split; Close Surface then fills the closed skin to make a solid.
+My file holds the first part of that sequence (sweep, extrude, intersect and split features) and none of the join, trim, symmetry or Close Surface steps, so the handset is still an open skin, as its preview shows.
 
 ## Knowledge-based engineering: the linear actuator
 
 In knowledge-based engineering (KBE), a model carries its design rules as well as its shape: change an input and the rules resize the part [3]. CATIA's Knowledgeware provides the building blocks: **parameters** (named values with units), **formulas** (one parameter computed from others), **rules** (if-then logic that sets several parameters at once) and **checks** (tests that warn when a condition fails) [1].
 
-The actuator model is a rod with a square block at one end. Its parameters include `Push Load` (a force), `STROKE` (a length) and a text parameter that takes one of four values: TS, BA, TF or FL. Three pieces of logic connect them.
+The lab asked for a parametric linear actuator. Two inputs, the push load (in kN, set by the load to be moved) and the stroke (in mm, the travel needed), select one of three catalogue models, ATL 50, ATL 63 or ATL 80, or none. The geometry is simplified: a cube whose side matches the model (50 mm for an ATL 50), a tube 10 mm longer than the stroke, and an optional front attachment, BA, TS, TF or FL, shown as a coloured volume.
 
-**A formula** makes one length 10 mm longer than another (`#1_ + .01`, in metres). In the file it sits next to the `STROKE` parameter.
+My model follows that brief. Its inputs are `stroke` (a length), `PushLoad` (a force) and a text parameter for the front attachment, and three pieces of logic connect them. The comments CATIA adds to each rule date the sizing rule to 14 October 2025 and the colour rule to 15 December 2025. The file stores the text of the formula and the rules and the type of each argument, but not which parameter `#1_`, `#2_` and so on stand for; the types and the lab brief make that clear, and opening the model in CATIA shows the links in the specification tree.
 
-**A sizing rule**, with `#1_` the push load and `#2_` and `#3_` two lengths it sets. The text below is copied from the file:
+**A formula** sets the tube length: `#1_ +10mm`, where `#1_` is the stroke.
+
+**A sizing rule** picks the model, with `#1_` the stroke, `#2_` the push load and `#3_` to `#5_` the three sides of the block. The text below is copied from the file:
 
 ```
-if #1_ >0 and #1_  <= 25
-{
-    #2_ = .050
-    #3_ = .830
+If #1_ <=800mm and #2_ <=25000N{
+    #3_=50mm
+    #4_=50mm
+    #5_=50mm
 }
-else if #1_  > 25 and #1_  <= 50
+else if #1_ <=1000mm and #2_ <=50000N
 {
-    #2_ =.063
-    #3_ =1.010
+    #3_ =63mm
+    #4_ =63mm
+    #5_ =63mm
 }
-else if #1_  > 50 and #1_  <= 100
+else if #1_ <=1100mm and #2_ <=100000N
 {
-    #2_ = .080
-    #3_ =1.010
+    #3_ =80mm
+    #4_ =80mm
+    #5_ =80mm
 }
+else Message("Sorry, no solution")
 ```
 
-Numbers without units are read in SI units, newtons and metres:
+| Stroke | Push load | Model | Block |
+|---|---|---|---|
+| up to 800 mm | up to 25 kN | ATL 50 | 50 × 50 × 50 mm |
+| up to 1,000 mm | up to 50 kN | ATL 63 | 63 × 63 × 63 mm |
+| up to 1,100 mm | up to 100 kN | ATL 80 | 80 × 80 × 80 mm |
+| over 1,100 mm | or over 100 kN | none | a message: "Sorry, no solution" |
 
-| Push load | First length | Second length |
-|---|---|---|
-| 0 to 25 N | 50 mm | 830 mm |
-| 25 to 50 N | 63 mm | 1,010 mm |
-| 50 to 100 N | 80 mm | 1,010 mm |
+The branches are tried in order, so the rule picks the smallest model that meets both limits: a 900 mm stroke at 10 kN gets an ATL 63, because the stroke is too long for an ATL 50. Every value carries its unit (`800mm`, `25000N`), so the rule does not depend on the units CATIA assumes for bare numbers.
 
-Above 100 N, or at zero, no branch applies and both lengths keep their previous values, so the model gives no warning. A check, or a final `else` branch, would catch that.
-
-**A colour rule** paints the part by type: TS red, BA yellow, TF light grey and FL navy.
+**A colour rule** paints the front attachment by type: TS white, BA blue, TF red and FL green.
 
 ```
-if #1_ == "TS"      { #2_.Color = "#FF0000" }
-else if #1_ == "BA" { #2_.Color = "#FFFF00" }
-else if #1_ == "TF" { #2_.Color = "#C0C0C0" }
-else if #1_ == "FL" { #2_.Color = "#000080" }
+if #1_ == "TS"      { #2_.Color = "#FFFFFF" }
+else if #1_ == "BA" { #2_.Color = "#0000FF" }
+else if #1_ == "TF" { #2_.Color = "#FF0000" }
+else if #1_ == "FL" { #2_.Color = "#00FF00" }
 ```
 
-*(Line breaks condensed from the file.)* The file stores the text of both rules in readable form, but not which parameters `#2_` and `#3_` are linked to. Opening the model in CATIA shows the links in the specification tree.
+*(Line breaks and spaces condensed from the file.)* In the preview above, the attachment at the end of the tube is green: the model was saved with FL selected.
 
 ## Opening the files
 
-- CATIA V5R22 (V5-6R2012) or a later release opens all eleven files. A file saved in a later release cannot be opened in an earlier one.
-- Keep the files of the valve in one folder, so that `Valve assembly.CATProduct` finds its parts. If CATIA reports a missing part, **File > Desk** lets you point it to the file.
+- CATIA V5R22 (V5-6R2012) or a later release opens all eight files. A file saved in a later release cannot be opened in an earlier one.
+- Keep the six valve files in one folder, so that `060 Valve Assembly.CATProduct` finds its parts. If CATIA reports a missing part, **File > Desk** lets you point it to the file.
 
 ## The rest of the course
 
@@ -131,17 +129,17 @@ The course also looked at CAD and manufacturing software more widely. With Hani 
 
 ## What I would do next
 
-1. **Drawings:** produce 2D drawings of the valve parts in Generative Drafting, with dimensions and tolerances.
-2. **Motion:** turn the assembly into a mechanism in DMU Kinematics, with a revolute joint on the shaft, and check that the disc clears the bore through a full quarter turn.
-3. **A safer rule:** add a check for loads outside 0 to 100 N, and move the three size bands into a design table so that new sizes can be added without editing the rule.
-4. **Mass properties:** apply materials and compare the parts' masses with Measure Inertia.
+1. **Finish the handset:** join, trim and mirror the surfaces, close the skin into a solid and give it a material, as the tutorial ends.
+2. **A check and a design table for the actuator:** the two KBE tools from the lab that my model does not use yet. A check would flag an impossible request in the specification tree, not only in a message, and a design table would hold the three sizes, so that a new size becomes a new row rather than a new branch of the rule.
+3. **Motion:** turn the assembly into a mechanism in DMU Kinematics, with a revolute joint on the shaft, and check that the disc clears the bore through a full quarter turn.
+4. **Drawings:** produce 2D drawings of the valve parts in Generative Drafting, with dimensions and tolerances.
 
 ## Files
 
 ```
 ├── README.md
 ├── images/   the preview stored in each CATIA file, enlarged to 260 × 220 pixels
-└── models/   the 10 CATParts and the CATProduct, as saved
+└── models/   the 7 CATParts and the CATProduct, as saved
 ```
 
 ## References
@@ -152,4 +150,4 @@ The course also looked at CAD and manufacturing software more widely. With Hani 
 
 ---
 
-*Individual coursework by Ashikur Rahaman for the Design Process course at INSA Hauts-de-France. The models follow the course's CATIA tutorials; the descriptions of what is inside each file were added later.*
+*Individual coursework by Ashikur Rahaman for Prof. Dominique Deneux's Design Process course at INSA Hauts-de-France. The models follow the course's CATIA V5 tutorials and KBE lab brief; the descriptions of what is inside each file were added later.*
