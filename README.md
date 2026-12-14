@@ -13,11 +13,15 @@ In the Design Process course, Prof. Dominique Deneux taught CATIA V5 through ste
 | **Workbenches** | Part Design, Generative Shape Design, Assembly Design, Knowledgeware |
 | **Files** | 7 parts and 1 assembly, in [`models/`](models/) |
 
-## In short
+## Overview
 
-- **Eight CATIA files:** the five parts of a butterfly valve (body, shaft, disc, cover and arm) and their assembly; a telephone handset built from surfaces, left unfinished; and a knowledge-based model of a linear actuator.
-- **The valve assembly** holds its five parts in place with 12 constraints: one part fixed, six coincidences, four surface contacts and one angle.
-- **The actuator** carries its design logic inside the model: one rule picks the actuator size (ATL 50, 63 or 80) from the stroke and the push load, or reports that none fits; a second rule colours the front attachment by type; and a formula makes the tube 10 mm longer than the stroke.
+Eight CATIA files, in three groups:
+
+| Model | What it shows |
+|---|---|
+| Butterfly valve: body, shaft, disc, cover and arm, plus their assembly | Five parts held in place by 12 constraints: one part fixed, six coincidences, four surface contacts and one angle |
+| Telephone handset | A model built from surfaces, left unfinished |
+| Linear actuator | Design logic inside the model: one rule picks the size (ATL 50, 63 or 80) from the stroke and the push load, or reports that none fits; a second rule colours the front attachment by type; a formula makes the tube 10 mm longer than the stroke |
 
 ## The models
 
@@ -127,7 +131,7 @@ else if #1_ == "FL" { #2_.Color = "#00FF00" }
 
 The course also looked at CAD and manufacturing software more widely. With Hani Sarieddine, I prepared a presentation on CAM, PLM and 3D printing in Industry 4.0 (dated 16 December 2025), built around a 2022 survey of CAD trends in manufacturing. It relied on the survey's charts, so it is not reproduced here.
 
-## Files
+## Model files
 
 ```
 ├── README.md
@@ -135,7 +139,7 @@ The course also looked at CAD and manufacturing software more widely. With Hani 
 └── models/   the 7 CATParts and the CATProduct, as saved
 ```
 
-## References
+## Further reading
 
 1. Dassault Systèmes, [CATIA](https://www.3ds.com/products/catia), product page.
 2. Wikipedia, [Butterfly valve](https://en.wikipedia.org/wiki/Butterfly_valve).
