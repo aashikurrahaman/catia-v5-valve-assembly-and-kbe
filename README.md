@@ -131,7 +131,7 @@ else if #1_ == "FL" { #2_.Color = "#00FF00" }
 
 The course also looked at CAD and manufacturing software more widely. With Hani Sarieddine, I prepared a presentation on CAM, PLM and 3D printing in Industry 4.0 (dated 16 December 2025), built around a 2022 survey of CAD trends in manufacturing. It relied on the survey's charts, so it is not reproduced here.
 
-## Model files
+## Files
 
 ```
 ├── README.md
@@ -139,7 +139,7 @@ The course also looked at CAD and manufacturing software more widely. With Hani 
 └── models/   the 7 CATParts and the CATProduct, as saved
 ```
 
-## Further reading
+## References
 
 1. Dassault Systèmes, [CATIA](https://www.3ds.com/products/catia), product page.
 2. Wikipedia, [Butterfly valve](https://en.wikipedia.org/wiki/Butterfly_valve).
