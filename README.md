@@ -127,13 +127,6 @@ else if #1_ == "FL" { #2_.Color = "#00FF00" }
 
 The course also looked at CAD and manufacturing software more widely. With Hani Sarieddine, I prepared a presentation on CAM, PLM and 3D printing in Industry 4.0 (dated 16 December 2025), built around a 2022 survey of CAD trends in manufacturing. It relied on the survey's charts, so it is not reproduced here.
 
-## What I would do next
-
-1. **Finish the handset:** join, trim and mirror the surfaces, close the skin into a solid and give it a material, as the tutorial ends.
-2. **A check and a design table for the actuator:** the two KBE tools from the lab that my model does not use yet. A check would flag an impossible request in the specification tree, not only in a message, and a design table would hold the three sizes, so that a new size becomes a new row rather than a new branch of the rule.
-3. **Motion:** turn the assembly into a mechanism in DMU Kinematics, with a revolute joint on the shaft, and check that the disc clears the bore through a full quarter turn.
-4. **Drawings:** produce 2D drawings of the valve parts in Generative Drafting, with dimensions and tolerances.
-
 ## Files
 
 ```
